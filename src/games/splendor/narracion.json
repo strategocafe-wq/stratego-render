@@ -1,0 +1,128 @@
+{
+  "titulo": "Cómo jugar Splendor en 1 minuto",
+  "voz": {
+    "id": "ayN2ap4mwqC0aY14NsUt",
+    "nombre": "Chris - Conversacional mexicano (ElevenLabs, voz compartida)",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "use_speaker_boost": true
+    }
+  },
+  "inicio": 0,
+  "cola": 0,
+  "clips": [
+    {
+      "id": "hook",
+      "escena": "hook",
+      "pausa": 0,
+      "texto": "¿Quieres aprender a jugar Splendor en solo un minuto? ¡Vamos!",
+      "tts": "[excited] ¿Quieres aprender a jugar Splendor en solo un minuto? ¡Vamos!",
+      "claves": []
+    },
+    {
+      "id": "que_es",
+      "escena": "que_es",
+      "pausa": 0,
+      "texto": "Splendor es un juego de estrategia para dos a cuatro jugadores: eres un comerciante de gemas.",
+      "tts": "Splendor es un juego de estrategia para dos a cuatro jugadores: eres un comerciante de gemas.",
+      "claves": []
+    },
+    {
+      "id": "objetivo",
+      "escena": "objetivo",
+      "pausa": 0,
+      "texto": "Tu meta: ser el primero en llegar a quince puntos de prestigio.",
+      "tts": "Tu meta: ser el primero en llegar a quince puntos de prestigio.",
+      "claves": []
+    },
+    {
+      "id": "fichas",
+      "escena": "fichas",
+      "pausa": 0,
+      "texto": "Hay fichas de gemas en cinco colores, y fichas doradas que funcionan como comodín.",
+      "tts": "Hay fichas de gemas en cinco colores, y fichas doradas que funcionan como comodín.",
+      "claves": []
+    },
+    {
+      "id": "cartas",
+      "escena": "cartas",
+      "pausa": 0,
+      "texto": "Con ellas compras cartas de desarrollo de tres niveles. Arriba esperan los nobles.",
+      "tts": "Con ellas compras cartas de desarrollo de tres niveles. Arriba esperan los nobles.",
+      "claves": []
+    },
+    {
+      "id": "accion1",
+      "escena": "accion1",
+      "pausa": 0,
+      "texto": "En tu turno haces una sola acción. Uno: toma tres fichas de colores distintos.",
+      "tts": "En tu turno haces una sola acción. Uno: toma tres fichas de colores distintos.",
+      "claves": []
+    },
+    {
+      "id": "accion2",
+      "escena": "accion2",
+      "pausa": 0,
+      "texto": "Dos: toma dos fichas del mismo color, si en esa pila hay cuatro o más.",
+      "tts": "Dos: toma dos fichas del mismo color, si en esa pila hay cuatro o más.",
+      "claves": []
+    },
+    {
+      "id": "accion3",
+      "escena": "accion3",
+      "pausa": 0,
+      "texto": "Tres: reserva una carta y llévate una ficha dorada.",
+      "tts": "Tres: reserva una carta y llévate una ficha dorada.",
+      "claves": []
+    },
+    {
+      "id": "accion4",
+      "escena": "accion4",
+      "pausa": 0,
+      "texto": "Cuatro: compra una carta pagando su costo con tus fichas.",
+      "tts": "Cuatro: compra una carta pagando su costo con tus fichas.",
+      "claves": []
+    },
+    {
+      "id": "bonos",
+      "escena": "bonos",
+      "pausa": 0,
+      "texto": "Cada carta te da una gema permanente, que es un descuento para siempre. Algunas también dan puntos.",
+      "tts": "Cada carta te da una gema permanente, que es un descuento para siempre. Algunas también dan puntos.",
+      "claves": []
+    },
+    {
+      "id": "nobles",
+      "escena": "nobles",
+      "pausa": 0,
+      "texto": "Si reúnes las gemas que pide un noble, te visita solo y te da tres puntos.",
+      "tts": "[impressed] Si reúnes las gemas que pide un noble, te visita solo y te da tres puntos.",
+      "claves": []
+    },
+    {
+      "id": "limite",
+      "escena": "limite",
+      "pausa": 0,
+      "texto": "Ojo: máximo diez fichas en mano. Si te pasas, devuelves las que sobran.",
+      "tts": "[warning] Ojo: máximo diez fichas en mano. Si te pasas, devuelves las que sobran.",
+      "claves": []
+    },
+    {
+      "id": "fin",
+      "escena": "fin",
+      "pausa": 0,
+      "texto": "Cuando alguien llega a quince puntos, se termina la ronda y gana quien tenga más puntos.",
+      "tts": "Cuando alguien llega a quince puntos, se termina la ronda y gana quien tenga más puntos.",
+      "claves": []
+    },
+    {
+      "id": "cierre",
+      "escena": "cierre",
+      "pausa": 0,
+      "texto": "¡Y listo! Ya sabes jugar Splendor.",
+      "tts": "[excited] ¡Y listo! Ya sabes jugar Splendor.",
+      "claves": []
+    }
+  ]
+}

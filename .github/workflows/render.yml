@@ -8,7 +8,7 @@ on:
       video:
         description: 'Video a renderizar'
         type: choice
-        options: [VirusReglas, UnoReglas, GotFiveExplicado, VirusReglasPrueba, UnoReglasPrueba]
+        options: [SplendorExplicado, VirusReglas, UnoReglas, GotFiveExplicado, VirusReglasPrueba, UnoReglasPrueba]
         default: VirusReglas
       trozos:
         description: 'Trozos en paralelo (más = más rápido)'
@@ -91,6 +91,7 @@ jobs:
           pip install -r .github/requirements.txt
           case "$VIDEO" in
             Virus*) python scripts/musica_virus.py src/games/virus/guion.json public/narracion/virus public/voz/virus ;;
+            Splendor*) python scripts/musica_splendor.py ;;
             Uno*) python scripts/musica_uno.py src/games/uno/guion.json public/narracion/uno public/voz/uno ;;
             GotFive*)
               pip install piper-tts

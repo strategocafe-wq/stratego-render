@@ -1,0 +1,20 @@
+{
+  "titulo": "Cómo jugar Splendor en 1 minuto",
+  "voz": "es_MX",
+  "escenas": [
+    {"id": "hook", "section": "Splendor en 1 minuto", "seconds": 4.2, "text": "¿Quieres aprender a jugar Splendor en solo un minuto? ¡Vamos!"},
+    {"id": "que_es", "section": "¿Qué es?", "seconds": 4.6, "text": "Splendor es un juego de estrategia para dos a cuatro jugadores: eres un comerciante de gemas."},
+    {"id": "objetivo", "section": "Objetivo", "seconds": 4.2, "text": "Tu meta: ser el primero en llegar a quince puntos de prestigio."},
+    {"id": "fichas", "section": "Componentes", "seconds": 5.4, "text": "Hay fichas de gemas en cinco colores, y fichas doradas que funcionan como comodín."},
+    {"id": "cartas", "section": "Componentes", "seconds": 5.2, "text": "Con ellas compras cartas de desarrollo de tres niveles. Arriba esperan los nobles."},
+    {"id": "accion1", "section": "Tu turno: 1 acción", "seconds": 4.8, "text": "En tu turno haces una sola acción. Uno: toma tres fichas de colores distintos."},
+    {"id": "accion2", "section": "Tu turno: 1 acción", "seconds": 4.4, "text": "Dos: toma dos fichas del mismo color, si en esa pila hay cuatro o más."},
+    {"id": "accion3", "section": "Tu turno: 1 acción", "seconds": 4.2, "text": "Tres: reserva una carta y llévate una ficha dorada."},
+    {"id": "accion4", "section": "Tu turno: 1 acción", "seconds": 4.2, "text": "Cuatro: compra una carta pagando su costo con tus fichas."},
+    {"id": "bonos", "section": "Las cartas", "seconds": 5.4, "text": "Cada carta te da una gema permanente, que es un descuento para siempre. Algunas también dan puntos."},
+    {"id": "nobles", "section": "Nobles", "seconds": 4.8, "text": "Si reúnes las gemas que pide un noble, te visita solo y te da tres puntos."},
+    {"id": "limite", "section": "Regla clave", "seconds": 4.2, "text": "Ojo: máximo diez fichas en mano. Si te pasas, devuelves las que sobran."},
+    {"id": "fin", "section": "Final", "seconds": 5.6, "text": "Cuando alguien llega a quince puntos, se termina la ronda y gana quien tenga más puntos."},
+    {"id": "cierre", "section": "¡A jugar!", "seconds": 3.4, "text": "¡Y listo! Ya sabes jugar Splendor."}
+  ]
+}

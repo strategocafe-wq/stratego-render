@@ -34,25 +34,41 @@ export const tokenMaterialsFor = (s: TokenStyle, iconDraw?: (ctx: CanvasRenderin
   const key = `${s.fill}|${s.ring}|${s.icon}|${s.edge}|${iconDraw ? 'custom' : 'gem'}`;
   const hit = tokenMaterials.get(key);
   if (hit) return hit;
-  const top = canvasTexture(256, 256, (ctx, w) => {
-    ctx.fillStyle = s.fill;
+  const top = canvasTexture(512, 512, (ctx, w) => {
+    const rg = ctx.createRadialGradient(w * 0.4, w * 0.35, w * 0.05, w / 2, w / 2, w / 2);
+    rg.addColorStop(0, new THREE.Color(s.fill).lerp(new THREE.Color('#ffffff'), 0.25).getStyle());
+    rg.addColorStop(1, new THREE.Color(s.fill).lerp(new THREE.Color('#000000'), 0.2).getStyle());
+    ctx.fillStyle = rg;
     ctx.beginPath();
     ctx.arc(w / 2, w / 2, w / 2, 0, Math.PI * 2);
     ctx.fill();
+    // anillo exterior en relieve
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+    ctx.lineWidth = w * 0.02;
+    ctx.beginPath();
+    ctx.arc(w / 2, w / 2, w * 0.47, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = w * 0.01;
+    ctx.beginPath();
+    ctx.arc(w / 2, w / 2, w * 0.3, 0, Math.PI * 2);
+    ctx.stroke();
     // borde con muescas tipo ficha de casino
     for (let i = 0; i < 8; i++) {
       ctx.save();
       ctx.translate(w / 2, w / 2);
       ctx.rotate((i / 8) * Math.PI * 2);
       ctx.fillStyle = s.edge;
-      ctx.fillRect(-10, -w / 2, 20, 22);
+      ctx.fillRect(-w * 0.04, -w / 2, w * 0.08, w * 0.09);
       ctx.restore();
     }
     ctx.strokeStyle = s.ring;
-    ctx.lineWidth = 10;
+    ctx.lineWidth = w * 0.04;
+    ctx.setLineDash([w * 0.05, w * 0.03]);
     ctx.beginPath();
     ctx.arc(w / 2, w / 2, w * 0.36, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.setLineDash([]);
     if (iconDraw) iconDraw(ctx, w);
     else drawGem(ctx, w / 2, w / 2 - 6, w * 0.2, s.icon, 'rgba(255,255,255,0.9)');
   });
@@ -62,11 +78,9 @@ export const tokenMaterialsFor = (s: TokenStyle, iconDraw?: (ctx: CanvasRenderin
     ctx.fillStyle = s.edge;
     for (let i = 0; i < 8; i++) ctx.fillRect(i * 32 + 8, 0, 16, h);
   });
-  const mats = [
-    new THREE.MeshStandardMaterial({map: side, roughness: 0.45}),
-    new THREE.MeshStandardMaterial({map: top, roughness: 0.4}),
-    new THREE.MeshStandardMaterial({map: top, roughness: 0.4}),
-  ];
+  const oro = s.fill.toLowerCase() === '#e8b43a';
+  const mk = (map: THREE.Texture) => new THREE.MeshPhysicalMaterial({map, roughness: oro ? 0.28 : 0.38, metalness: oro ? 0.55 : 0, clearcoat: 0.7, clearcoatRoughness: 0.2});
+  const mats = [mk(side), mk(top), mk(top)];
   tokenMaterials.set(key, mats);
   return mats;
 };
@@ -104,7 +118,7 @@ export const Card3D: React.FC<{
 }> = ({face, back, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, edge = '#f4efe6'}) => {
   const mats = useMemo(() => {
     const e = new THREE.MeshStandardMaterial({color: edge, roughness: 0.6});
-    return [e, e, new THREE.MeshStandardMaterial({map: face, roughness: 0.55}), new THREE.MeshStandardMaterial({map: back, roughness: 0.55}), e, e];
+    return [e, e, new THREE.MeshPhysicalMaterial({map: face, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.3}), new THREE.MeshPhysicalMaterial({map: back, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.3}), e, e];
   }, [face, back, edge]);
   if (scale <= 0.001) return null;
   return <mesh geometry={cardGeo} material={mats} position={position} rotation={rotation} scale={scale} castShadow receiveShadow />;
@@ -112,11 +126,11 @@ export const Card3D: React.FC<{
 
 /** Loseta cuadrada (p. ej. nobles). */
 export const TILE_S = 0.12;
-const tileGeo = new THREE.BoxGeometry(TILE_S, 0.008, TILE_S);
+const tileGeo = new THREE.BoxGeometry(TILE_S, 0.01, TILE_S);
 export const Tile3D: React.FC<{face: THREE.Texture; position?: V3; rotation?: V3; scale?: number; edge?: string}> = ({face, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, edge = '#3a2a3f'}) => {
   const mats = useMemo(() => {
     const e = new THREE.MeshStandardMaterial({color: edge, roughness: 0.5});
-    return [e, e, new THREE.MeshStandardMaterial({map: face, roughness: 0.5}), e, e, e];
+    return [e, e, new THREE.MeshPhysicalMaterial({map: face, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.25}), e, e, e];
   }, [face, edge]);
   if (scale <= 0.001) return null;
   return <mesh geometry={tileGeo} material={mats} position={position} rotation={rotation} scale={scale} castShadow receiveShadow />;
