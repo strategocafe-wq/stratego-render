@@ -1,0 +1,199 @@
+{
+  "voz": "Chris - Conversacional mexicano (ElevenLabs, voz compartida)",
+  "modelo": "eleven_v3",
+  "clips": {
+    "c01": {
+      "file": "narracion/uno/c01.mp3",
+      "start": 0.15,
+      "seconds": 2.273,
+      "origen": "elevenlabs"
+    },
+    "c02": {
+      "file": "narracion/uno/c02.mp3",
+      "start": 2.723,
+      "seconds": 4.598,
+      "origen": "elevenlabs"
+    },
+    "c03": {
+      "file": "narracion/uno/c03.mp3",
+      "start": 7.77,
+      "seconds": 2.612,
+      "origen": "elevenlabs"
+    },
+    "c04": {
+      "file": "narracion/uno/c04.mp3",
+      "start": 10.982,
+      "seconds": 1.28,
+      "origen": "elevenlabs"
+    },
+    "c05": {
+      "file": "narracion/uno/c05.mp3",
+      "start": 12.462,
+      "seconds": 1.776,
+      "origen": "elevenlabs"
+    },
+    "c06": {
+      "file": "narracion/uno/c06.mp3",
+      "start": 14.389,
+      "seconds": 4.807,
+      "origen": "elevenlabs"
+    },
+    "c07": {
+      "file": "narracion/uno/c07.mp3",
+      "start": 19.545,
+      "seconds": 2.56,
+      "origen": "elevenlabs"
+    },
+    "c08": {
+      "file": "narracion/uno/c08.mp3",
+      "start": 22.705,
+      "seconds": 1.985,
+      "origen": "elevenlabs"
+    },
+    "c09": {
+      "file": "narracion/uno/c09.mp3",
+      "start": 24.991,
+      "seconds": 4.206,
+      "origen": "elevenlabs"
+    },
+    "c10": {
+      "file": "narracion/uno/c10.mp3",
+      "start": 29.446,
+      "seconds": 2.429,
+      "origen": "elevenlabs"
+    },
+    "c11": {
+      "file": "narracion/uno/c11.mp3",
+      "start": 32.626,
+      "seconds": 4.754,
+      "origen": "elevenlabs"
+    },
+    "c12": {
+      "file": "narracion/uno/c12.mp3",
+      "start": 37.93,
+      "seconds": 3.657,
+      "origen": "elevenlabs"
+    },
+    "c13": {
+      "file": "narracion/uno/c13.mp3",
+      "start": 42.187,
+      "seconds": 2.795,
+      "origen": "elevenlabs"
+    },
+    "c14": {
+      "file": "narracion/uno/c14.mp3",
+      "start": 45.282,
+      "seconds": 2.09,
+      "origen": "elevenlabs"
+    },
+    "c15": {
+      "file": "narracion/uno/c15.mp3",
+      "start": 47.622,
+      "seconds": 3.605,
+      "origen": "elevenlabs"
+    },
+    "c16": {
+      "file": "narracion/uno/c16.mp3",
+      "start": 51.727,
+      "seconds": 3.474,
+      "origen": "elevenlabs"
+    },
+    "c17": {
+      "file": "narracion/uno/c17.mp3",
+      "start": 55.551,
+      "seconds": 2.638,
+      "origen": "elevenlabs"
+    },
+    "c18": {
+      "file": "narracion/uno/c18.mp3",
+      "start": 58.49,
+      "seconds": 2.482,
+      "origen": "elevenlabs"
+    },
+    "c19": {
+      "file": "narracion/uno/c19.mp3",
+      "start": 61.421,
+      "seconds": 2.22,
+      "origen": "elevenlabs"
+    },
+    "c20": {
+      "file": "narracion/uno/c20.mp3",
+      "start": 64.342,
+      "seconds": 2.952,
+      "origen": "elevenlabs"
+    },
+    "c21": {
+      "file": "narracion/uno/c21.mp3",
+      "start": 67.593,
+      "seconds": 3.135,
+      "origen": "elevenlabs"
+    },
+    "c22": {
+      "file": "narracion/uno/c22.mp3",
+      "start": 71.178,
+      "seconds": 2.273,
+      "origen": "elevenlabs"
+    },
+    "c23": {
+      "file": "narracion/uno/c23.mp3",
+      "start": 73.651,
+      "seconds": 4.676,
+      "origen": "elevenlabs"
+    },
+    "c24": {
+      "file": "narracion/uno/c24.mp3",
+      "start": 78.927,
+      "seconds": 2.821,
+      "origen": "elevenlabs"
+    },
+    "c25": {
+      "file": "narracion/uno/c25.mp3",
+      "start": 81.948,
+      "seconds": 1.881,
+      "origen": "elevenlabs"
+    },
+    "c26": {
+      "file": "narracion/uno/c26.mp3",
+      "start": 84.179,
+      "seconds": 2.56,
+      "origen": "elevenlabs"
+    },
+    "c27": {
+      "file": "narracion/uno/c27.mp3",
+      "start": 87.339,
+      "seconds": 3.187,
+      "origen": "elevenlabs"
+    },
+    "c28": {
+      "file": "narracion/uno/c28.mp3",
+      "start": 90.826,
+      "seconds": 4.963,
+      "origen": "elevenlabs"
+    },
+    "c29": {
+      "file": "narracion/uno/c29.mp3",
+      "start": 96.139,
+      "seconds": 2.273,
+      "origen": "elevenlabs"
+    },
+    "c30": {
+      "file": "narracion/uno/c30.mp3",
+      "start": 99.012,
+      "seconds": 2.743,
+      "origen": "elevenlabs"
+    },
+    "c31": {
+      "file": "narracion/uno/c31.mp3",
+      "start": 102.004,
+      "seconds": 3.03,
+      "origen": "elevenlabs"
+    },
+    "c32": {
+      "file": "narracion/uno/c32.mp3",
+      "start": 105.535,
+      "seconds": 4.624,
+      "origen": "elevenlabs"
+    }
+  },
+  "total": 113.158
+}

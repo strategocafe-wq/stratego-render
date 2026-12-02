@@ -1,0 +1,109 @@
+{
+  "voz": "Chris - Conversacional mexicano (ElevenLabs, voz compartida)",
+  "modelo": "eleven_v3",
+  "clips": {
+    "v01": {
+      "file": "narracion/virus/v01.mp3",
+      "start": 0.12,
+      "seconds": 2.247,
+      "origen": "elevenlabs"
+    },
+    "v02": {
+      "file": "narracion/virus/v02.mp3",
+      "start": 2.617,
+      "seconds": 3.527,
+      "origen": "elevenlabs"
+    },
+    "v03": {
+      "file": "narracion/virus/v03.mp3",
+      "start": 6.543,
+      "seconds": 3.291,
+      "origen": "elevenlabs"
+    },
+    "v04": {
+      "file": "narracion/virus/v04.mp3",
+      "start": 10.234,
+      "seconds": 1.724,
+      "origen": "elevenlabs"
+    },
+    "v05": {
+      "file": "narracion/virus/v05.mp3",
+      "start": 12.159,
+      "seconds": 3.135,
+      "origen": "elevenlabs"
+    },
+    "v06": {
+      "file": "narracion/virus/v06.mp3",
+      "start": 15.493,
+      "seconds": 2.508,
+      "origen": "elevenlabs"
+    },
+    "v07": {
+      "file": "narracion/virus/v07.mp3",
+      "start": 18.401,
+      "seconds": 4.676,
+      "origen": "elevenlabs"
+    },
+    "v08": {
+      "file": "narracion/virus/v08.mp3",
+      "start": 23.327,
+      "seconds": 1.724,
+      "origen": "elevenlabs"
+    },
+    "v09": {
+      "file": "narracion/virus/v09.mp3",
+      "start": 25.351,
+      "seconds": 2.821,
+      "origen": "elevenlabs"
+    },
+    "v10": {
+      "file": "narracion/virus/v10.mp3",
+      "start": 28.622,
+      "seconds": 3.082,
+      "origen": "elevenlabs"
+    },
+    "v11": {
+      "file": "narracion/virus/v11.mp3",
+      "start": 31.905,
+      "seconds": 3.971,
+      "origen": "elevenlabs"
+    },
+    "v12": {
+      "file": "narracion/virus/v12.mp3",
+      "start": 36.125,
+      "seconds": 1.907,
+      "origen": "elevenlabs"
+    },
+    "v13": {
+      "file": "narracion/virus/v13.mp3",
+      "start": 38.432,
+      "seconds": 2.926,
+      "origen": "elevenlabs"
+    },
+    "v14": {
+      "file": "narracion/virus/v14.mp3",
+      "start": 41.558,
+      "seconds": 5.695,
+      "origen": "elevenlabs"
+    },
+    "v15": {
+      "file": "narracion/virus/v15.mp3",
+      "start": 47.653,
+      "seconds": 2.926,
+      "origen": "elevenlabs"
+    },
+    "v16": {
+      "file": "narracion/virus/v16.mp3",
+      "start": 50.878,
+      "seconds": 1.071,
+      "origen": "elevenlabs"
+    },
+    "v17": {
+      "file": "narracion/virus/v17.mp3",
+      "start": 52.149,
+      "seconds": 1.959,
+      "origen": "elevenlabs"
+    }
+  },
+  "total": 56.409
+}

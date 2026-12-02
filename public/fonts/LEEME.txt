@@ -1,0 +1,5 @@
+Lilita One — Copyright (c) 2011 Juan Montoreano. Licencia SIL Open Font License 1.1.
+Obtenida del paquete npm @fontsource/lilita-one. Uso libre, también comercial.
+Montserrat — Copyright 2011 The Montserrat Project Authors. Licencia SIL Open Font License 1.1.
+Obtenida del paquete npm @fontsource/montserrat. Uso libre, también comercial.
+Pirata One — Copyright (c) 2012 Rodrigo Fuenzalida y Nicolás Massi. SIL Open Font License 1.1 (@fontsource/pirata-one).

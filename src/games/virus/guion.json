@@ -1,0 +1,225 @@
+{
+  "titulo": "Aprende a jugar Virus! en menos de un minuto — Stratego Café y Juegos",
+  "voz": {
+    "id": "ayN2ap4mwqC0aY14NsUt",
+    "nombre": "Chris - Conversacional mexicano (ElevenLabs, voz compartida)",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "use_speaker_boost": true
+    }
+  },
+  "inicio": 0.12,
+  "cola": 2.3,
+  "clips": [
+    {
+      "id": "v01",
+      "escena": "gancho",
+      "pausa": 0,
+      "texto": "Aprende a jugar Virus! en menos de un minuto.",
+      "tts": "[excited] Aprende a jugar Virus... en menos de un minuto.",
+      "claves": [
+        "Virus!",
+        "minuto."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v02",
+      "escena": "gancho",
+      "pausa": 0.25,
+      "texto": "El juego donde tus amigos se convierten en tus peores enemigos.",
+      "tts": "[mischievously] El juego donde tus amigos... se convierten en tus peores enemigos.",
+      "claves": [
+        "peores",
+        "enemigos."
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "v03",
+      "escena": "objetivo",
+      "pausa": 0.4,
+      "texto": "Para ganar, consigue cuatro órganos sanos de diferente color.",
+      "tts": "Para ganar, consigue cuatro órganos sanos... de diferente color.",
+      "claves": [
+        "cuatro",
+        "órganos",
+        "sanos"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v04",
+      "escena": "turnos",
+      "pausa": 0.4,
+      "texto": "Empiezas con tres cartas.",
+      "tts": "Empiezas con tres cartas.",
+      "claves": [
+        "tres"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v05",
+      "escena": "turnos",
+      "pausa": 0.2,
+      "texto": "En tu turno, juega una o descarta las que quieras.",
+      "tts": "En tu turno, juega una... o descarta las que quieras.",
+      "claves": [
+        "juega",
+        "descarta"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v06",
+      "escena": "turnos",
+      "pausa": 0.2,
+      "texto": "Después, roba hasta volver a tener tres.",
+      "tts": "Después, roba hasta volver a tener tres.",
+      "claves": [
+        "roba",
+        "tres."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v07",
+      "escena": "virus",
+      "pausa": 0.4,
+      "texto": "Utiliza los virus para infectar órganos del mismo color de tus rivales.",
+      "tts": "Utiliza los virus para infectar órganos del mismo color... de tus rivales.",
+      "claves": [
+        "virus",
+        "infectar",
+        "color"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v08",
+      "escena": "virus",
+      "pausa": 0.25,
+      "texto": "Un virus los enferma.",
+      "tts": "Un virus los enferma.",
+      "claves": [
+        "enferma."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v09",
+      "escena": "virus",
+      "pausa": 0.3,
+      "texto": "Dos… ¡los destruyen!",
+      "tts": "Dos... [laughs] ¡los destruyen!",
+      "claves": [
+        "destruyen!"
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "v10",
+      "escena": "medicinas",
+      "pausa": 0.45,
+      "texto": "Las medicinas curan infecciones o protegen tus órganos.",
+      "tts": "Las medicinas curan infecciones, o protegen tus órganos.",
+      "claves": [
+        "medicinas",
+        "curan",
+        "protegen"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v11",
+      "escena": "medicinas",
+      "pausa": 0.2,
+      "texto": "Una los vacuna y dos los inmunizan.",
+      "tts": "Una los vacuna... y dos los inmunizan.",
+      "claves": [
+        "vacuna",
+        "inmunizan."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v12",
+      "escena": "medicinas",
+      "pausa": 0.25,
+      "texto": "¡Ahora sí, intocable!",
+      "tts": "[excited] ¡Ahora sí, intocable!",
+      "claves": [
+        "intocable!"
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "v13",
+      "escena": "tratamientos",
+      "pausa": 0.4,
+      "texto": "Las cartas multicolor son compatibles con cualquier color.",
+      "tts": "Las cartas multicolor son compatibles con cualquier color.",
+      "claves": [
+        "multicolor"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v14",
+      "escena": "tratamientos",
+      "pausa": 0.2,
+      "texto": "Y los tratamientos te permiten robar órganos, contagiar rivales e incluso intercambiar cuerpos completos.",
+      "tts": "Y los tratamientos te permiten robar órganos, contagiar rivales... e incluso intercambiar cuerpos completos.",
+      "claves": [
+        "tratamientos",
+        "robar",
+        "contagiar",
+        "intercambiar"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v15",
+      "escena": "victoria",
+      "pausa": 0.4,
+      "texto": "Consigue cuatro órganos sin virus y ganas.",
+      "tts": "Consigue cuatro órganos sin virus... y ganas.",
+      "claves": [
+        "ganas."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v16",
+      "escena": "victoria",
+      "pausa": 0.3,
+      "texto": "Fácil de aprender…",
+      "tts": "Fácil de aprender...",
+      "claves": [
+        "aprender…"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "v17",
+      "escena": "victoria",
+      "pausa": 0.2,
+      "texto": "difícil conservar a tus amigos.",
+      "tts": "[laughs] difícil conservar a tus amigos.",
+      "claves": [
+        "amigos."
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    }
+  ]
+}

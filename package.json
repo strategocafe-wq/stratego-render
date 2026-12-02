@@ -1,0 +1,28 @@
+{
+  "name": "stratego-cafe-videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generador de videos voxel 3D para Stratego Café y Juegos (Remotion + Three.js + React Three Fiber)",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render NinoJugando out/nino-jugando.mp4",
+    "stills": "node scripts/stills.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.3.0",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.548",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.2"
+  }
+}

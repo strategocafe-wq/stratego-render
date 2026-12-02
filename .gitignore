@@ -1,0 +1,9 @@
+node_modules/
+out/
+build/
+.remotion/
+*.log
+public/voz/
+__pycache__/
+*.pyc
+public/narracion/*/crudo/

@@ -1,0 +1,211 @@
+name: Renderizar video
+
+# Solo se ejecuta a mano (botón «Run workflow», también desde el celular) o por petición del
+# repositorio privado (repository_dispatch). Nunca con pull requests: los forks no pueden ejecutar nada.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: 'Video a renderizar'
+        type: choice
+        options: [VirusReglas, UnoReglas, GotFiveExplicado, VirusReglasPrueba, UnoReglasPrueba]
+        default: VirusReglas
+      trozos:
+        description: 'Trozos en paralelo (más = más rápido)'
+        type: choice
+        options: ['4', '6', '8']
+        default: '6'
+      forzar:
+        description: 'Renderizar aunque ya exista el MP4 de esta misma versión'
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [renderizar]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  VIDEO: ${{ inputs.video || github.event.client_payload.video }}
+  TROZOS: ${{ inputs.trozos || github.event.client_payload.trozos || '6' }}
+
+# Un mismo video no se renderiza dos veces a la vez (la segunda petición espera, no cancela).
+concurrency:
+  group: render-${{ inputs.video || github.event.client_payload.video }}
+  cancel-in-progress: false
+
+jobs:
+  # 1) Una sola vez: dependencias, comprobación, audio (música/voz) y bundle de Remotion.
+  preparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      saltar: ${{ steps.dup.outputs.saltar }}
+      matriz: ${{ steps.matriz.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: ¿Ya existe este video?
+        id: dup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORZAR: ${{ inputs.forzar || github.event.client_payload.forzar || false }}
+        run: |
+          N=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=video-$VIDEO-${GITHUB_SHA::7}&per_page=1" --jq '[.artifacts[] | select(.expired == false)] | length')
+          if [ "$N" != "0" ] && [ "$FORZAR" != "true" ]; then
+            echo "saltar=true" >> "$GITHUB_OUTPUT"
+            echo "## ⏭️ $VIDEO ya está renderizado para esta versión (${GITHUB_SHA::7}): no se gasta nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "saltar=false" >> "$GITHUB_OUTPUT"
+          fi
+      - id: matriz
+        run: python3 -c "import json,os; print('matriz='+json.dumps(list(range(int(os.environ['TROZOS'])))))" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        if: steps.dup.outputs.saltar != 'true'
+        with:
+          node-version: 22
+      - name: Caché de dependencias (incluye el Chrome de Remotion)
+        if: steps.dup.outputs.saltar != 'true'
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chrome
+      - name: Instalar dependencias
+        if: steps.dup.outputs.saltar != 'true' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          npm ci
+          npx remotion browser ensure
+      - name: Comprobar el código (una sola vez)
+        if: steps.dup.outputs.saltar != 'true'
+        run: npx tsc --noEmit
+      - uses: actions/setup-python@v5
+        if: steps.dup.outputs.saltar != 'true'
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/requirements.txt
+      - name: Audio (música original y, en Got Five!, la voz Piper)
+        if: steps.dup.outputs.saltar != 'true'
+        run: |
+          pip install -r .github/requirements.txt
+          case "$VIDEO" in
+            Virus*) python scripts/musica_virus.py src/games/virus/guion.json public/narracion/virus public/voz/virus ;;
+            Uno*) python scripts/musica_uno.py src/games/uno/guion.json public/narracion/uno public/voz/uno ;;
+            GotFive*)
+              pip install piper-tts
+              python scripts/voz_narracion.py src/games/gotfive/guion.json public/voz/gotfive
+              python scripts/musica_gotfive.py src/games/gotfive/guion.json public/voz/gotfive ;;
+          esac
+      - name: Bundle (una sola vez para todos los trozos)
+        if: steps.dup.outputs.saltar != 'true'
+        run: node scripts/bundle.mjs build
+      - uses: actions/upload-artifact@v4
+        if: steps.dup.outputs.saltar != 'true'
+        with:
+          name: bundle
+          path: build/
+          retention-days: 1
+
+  # 2) Render en paralelo: cada trozo solo restaura la caché y renderiza.
+  render:
+    needs: preparar
+    if: needs.preparar.outputs.saltar != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        trozo: ${{ fromJSON(needs.preparar.outputs.matriz) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts
+            package.json
+            package-lock.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chrome
+      - name: Dependencias (solo si faltara la caché)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: npm ci && npx remotion browser ensure
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle
+          path: build/
+      - name: Librerías de Chrome (solo las que falten)
+        run: |
+          B=$(ls node_modules/.remotion/chrome-headless-shell/*/chrome-headless-shell-*/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -n "$B" ] && ldd "$B" | grep -q "not found"; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libnss3 libgbm1 libasound2t64 libatk-bridge2.0-0t64 libcups2t64 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 libcairo2
+          fi
+      - name: Renderizar trozo ${{ matrix.trozo }}
+        env:
+          SERVE_URL: build
+          CRF: '18'
+        run: node scripts/render-chunk.mjs "$VIDEO" ${{ matrix.trozo }} "$TROZOS" out/chunk-${{ matrix.trozo }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trozo-${{ matrix.trozo }}
+          path: out/chunk-${{ matrix.trozo }}.mp4
+          retention-days: 1
+
+  # 3) Audio final (voz + efectos + música) y unión de los trozos.
+  unir:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts
+            package.json
+            package-lock.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chrome
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: npm ci && npx remotion browser ensure
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle
+          path: build/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trozo-*
+          path: out/trozos
+          merge-multiple: true
+      - name: Pista de audio
+        run: npx remotion render build "$VIDEO" out/audio.aac --codec=aac
+      - name: Unir y comprobar
+        run: |
+          SHA=${GITHUB_SHA::7}
+          scripts/unir.sh out/trozos out/audio.aac "out/$VIDEO.mp4"
+          mkdir -p entrega && cp "out/$VIDEO.mp4" "entrega/$VIDEO-$SHA.mp4"
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ env.VIDEO }}-${{ env.SHA }}
+          path: entrega/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Resumen
+        run: |
+          {
+            echo "## 🎬 $VIDEO listo"
+            echo ""
+            echo "- Tamaño: $(du -h "out/$VIDEO.mp4" | cut -f1)"
+            echo "- Descárgalo en **Artifacts**: \`video-$VIDEO-$SHA\` (se borra a los 3 días)."
+          } >> "$GITHUB_STEP_SUMMARY"

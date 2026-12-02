@@ -1,0 +1,290 @@
+{
+  "titulo": "Aprende a jugar Got Five! — Stratego Café y Juegos",
+  "voces": [
+    "es_MX/claude/high/es_MX-claude-high",
+    "es_MX/ald/medium/es_MX-ald-medium"
+  ],
+  "ppm_objetivo": 141,
+  "ppm_min": 137,
+  "ppm_max": 146,
+  "inicio": 0.15,
+  "cola": 1.6,
+  "clips": [
+    {
+      "id": "c01",
+      "escena": "gancho",
+      "pausa": 0,
+      "texto": "Aprende a jugar Got Five!, el juego de moda del 2026, en menos de {N} segundos.",
+      "tts": "Aprende a jugar Gót Fáiv, el juego de moda del dos mil veintiséis, en menos de {N} segundos.",
+      "claves": [
+        "Got",
+        "Five!,",
+        "2026,",
+        "{N}"
+      ]
+    },
+    {
+      "id": "c02",
+      "escena": "misterio",
+      "pausa": 0.45,
+      "texto": "Imagina tener cinco números frente a ti...",
+      "tts": "Imagina tener cinco números frente a ti...",
+      "claves": [
+        "cinco",
+        "números"
+      ]
+    },
+    {
+      "id": "c03",
+      "escena": "misterio",
+      "pausa": 0.4,
+      "texto": "que todos pueden ver, excepto tú.",
+      "tts": "que todos pueden ver, excepto tú.",
+      "claves": [
+        "excepto",
+        "tú."
+      ]
+    },
+    {
+      "id": "c04",
+      "escena": "misterio",
+      "pausa": 0.4,
+      "texto": "Tu objetivo es descubrirlos antes que los demás.",
+      "tts": "Tu objetivo es descubrirlos antes que los demás.",
+      "claves": [
+        "descubrirlos"
+      ]
+    },
+    {
+      "id": "c05",
+      "escena": "preparacion",
+      "pausa": 0.4,
+      "texto": "Cada jugador recibe cinco fichas, una de cada color,",
+      "tts": "Cada jugador recibe cinco fichas, una de cada color,",
+      "claves": [
+        "cinco",
+        "fichas,",
+        "color,"
+      ]
+    },
+    {
+      "id": "c06",
+      "escena": "preparacion",
+      "pausa": 0.15,
+      "texto": "que otro jugador ordena de menor a mayor, sin revelar sus números.",
+      "tts": "que otro jugador ordena de menor a mayor, sin revelar sus números.",
+      "claves": [
+        "menor",
+        "mayor,",
+        "revelar"
+      ]
+    },
+    {
+      "id": "c07",
+      "escena": "preparacion",
+      "pausa": 0.35,
+      "texto": "En el centro quedan las fichas restantes y cinco fichas descubiertas.",
+      "tts": "En el centro quedan las fichas restantes, y cinco fichas descubiertas.",
+      "claves": [
+        "centro",
+        "cinco",
+        "descubiertas."
+      ]
+    },
+    {
+      "id": "c08",
+      "escena": "revelar",
+      "pausa": 0.4,
+      "texto": "En tu turno, primero revelas una nueva ficha.",
+      "tts": "En tu turno, primero revelas una nueva ficha.",
+      "claves": [
+        "revelas",
+        "nueva"
+      ]
+    },
+    {
+      "id": "c09",
+      "escena": "pistas",
+      "pausa": 0.4,
+      "texto": "Después, eliges una de las fichas descubiertas para pedir una de dos pistas.",
+      "tts": "Después, eliges una de las fichas descubiertas para pedir una de dos pistas.",
+      "claves": [
+        "dos",
+        "pistas."
+      ]
+    },
+    {
+      "id": "c10",
+      "escena": "ordenar",
+      "pausa": 0.4,
+      "texto": "La primera: ordenar.",
+      "tts": "La primera: ordenar.",
+      "claves": [
+        "ordenar."
+      ]
+    },
+    {
+      "id": "c11",
+      "escena": "ordenar",
+      "pausa": 0.25,
+      "texto": "Un jugador a tu lado coloca esa ficha en la posición que le corresponde entre tus números secretos.",
+      "tts": "Un jugador a tu lado coloca esa ficha en la posición que le corresponde entre tus números secretos.",
+      "claves": [
+        "posición",
+        "secretos."
+      ]
+    },
+    {
+      "id": "c12",
+      "escena": "comparar",
+      "pausa": 0.42,
+      "texto": "La segunda: comparar.",
+      "tts": "La segunda: comparar.",
+      "claves": [
+        "comparar."
+      ]
+    },
+    {
+      "id": "c13",
+      "escena": "comparar",
+      "pausa": 0.25,
+      "texto": "Preguntas si la ficha elegida tiene la misma cantidad de puntos que una de tus fichas.",
+      "tts": "Preguntas si la ficha elegida tiene la misma cantidad de puntos que una de tus fichas.",
+      "claves": [
+        "misma",
+        "puntos"
+      ]
+    },
+    {
+      "id": "c14",
+      "escena": "comparar",
+      "pausa": 0.3,
+      "texto": "Solo pueden responder sí...",
+      "tts": "Solo pueden responder: sí...",
+      "claves": [
+        "sí..."
+      ]
+    },
+    {
+      "id": "c15",
+      "escena": "comparar",
+      "pausa": 0.4,
+      "texto": "o no.",
+      "tts": "o no.",
+      "claves": [
+        "no."
+      ]
+    },
+    {
+      "id": "c16",
+      "escena": "deduccion",
+      "pausa": 0.38,
+      "texto": "Con cada pista, todos pueden descartar posibilidades en sus tableros.",
+      "tts": "Con cada pista, todos pueden descartar posibilidades en sus tableros.",
+      "claves": [
+        "descartar",
+        "tableros."
+      ]
+    },
+    {
+      "id": "c17",
+      "escena": "final",
+      "pausa": 0.48,
+      "texto": "¿Ya descubriste tus cinco números?",
+      "tts": "¿Ya descubriste tus cinco números?",
+      "claves": [
+        "cinco",
+        "números?"
+      ]
+    },
+    {
+      "id": "c18",
+      "escena": "final",
+      "pausa": 0.5,
+      "texto": "¡Grita Got Five!",
+      "tts": "¡Grita: Gót Fáiv!",
+      "claves": [
+        "Got",
+        "Five!"
+      ]
+    },
+    {
+      "id": "c19",
+      "escena": "final",
+      "pausa": 2.4,
+      "texto": "Si aciertas todos, ganas.",
+      "tts": "Si aciertas todos, ¡ganas!",
+      "claves": [
+        "ganas."
+      ]
+    },
+    {
+      "id": "c20",
+      "escena": "final",
+      "pausa": 0.52,
+      "texto": "Pero si te equivocas en uno solo...",
+      "tts": "Pero si te equivocas en uno solo...",
+      "claves": [
+        "uno",
+        "solo..."
+      ]
+    },
+    {
+      "id": "c21",
+      "escena": "final",
+      "pausa": 0.6,
+      "texto": "quedas eliminado.",
+      "tts": "quedas eliminado.",
+      "claves": [
+        "eliminado."
+      ]
+    },
+    {
+      "id": "c22",
+      "escena": "cierre",
+      "pausa": 0.45,
+      "texto": "De dos a cuatro jugadores y partidas de aproximadamente quince minutos.",
+      "tts": "De dos a cuatro jugadores, y partidas de aproximadamente quince minutos.",
+      "claves": [
+        "dos",
+        "cuatro",
+        "quince",
+        "minutos."
+      ]
+    },
+    {
+      "id": "c23",
+      "escena": "cierre",
+      "pausa": 0.4,
+      "texto": "¿Podrías descubrir tus cinco números?",
+      "tts": "¿Podrías descubrir tus cinco números?",
+      "claves": [
+        "cinco",
+        "números?"
+      ]
+    },
+    {
+      "id": "c24",
+      "escena": "cierre",
+      "pausa": 0.4,
+      "texto": "Ven a jugarlo a Stratego Café y Juegos.",
+      "tts": "Ven a jugarlo a Estratego Café y Juegos.",
+      "claves": [
+        "Stratego",
+        "Café",
+        "Juegos."
+      ]
+    },
+    {
+      "id": "c25",
+      "escena": "cierre",
+      "pausa": 0.45,
+      "texto": "¿Qué otro juego quieres que te expliquemos? ¡Comenta!",
+      "tts": "¿Qué otro juego quieres que te expliquemos? ¡Comenta!",
+      "claves": [
+        "juego",
+        "¡Comenta!"
+      ]
+    }
+  ]
+}

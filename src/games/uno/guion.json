@@ -1,0 +1,406 @@
+{
+  "titulo": "Cómo se juega VERDADERAMENTE al UNO — Stratego Café y Juegos",
+  "voz": {
+    "id": "ayN2ap4mwqC0aY14NsUt",
+    "nombre": "Chris - Conversacional mexicano (ElevenLabs, voz compartida)",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "use_speaker_boost": true
+    }
+  },
+  "inicio": 0.15,
+  "cola": 3.0,
+  "clips": [
+    {
+      "id": "c01",
+      "escena": "gancho",
+      "pausa": 0,
+      "texto": "A ver… tenemos que hablar.",
+      "tts": "[sighs] A ver... tenemos que hablar.",
+      "claves": [
+        "hablar."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c02",
+      "escena": "gancho",
+      "pausa": 0.3,
+      "texto": "Porque seguramente llevas toda tu vida jugando mal al UNO.",
+      "tts": "Porque seguramente llevas toda tu vida... jugando mal al UNO.",
+      "claves": [
+        "mal",
+        "UNO."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c03",
+      "escena": "gancho",
+      "pausa": 0.45,
+      "texto": "Y hoy… vamos a destruir algunas amistades.",
+      "tts": "[mischievously] Y hoy... vamos a destruir algunas amistades.",
+      "claves": [
+        "destruir",
+        "amistades."
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c04",
+      "escena": "basicas",
+      "pausa": 0.6,
+      "texto": "Empecemos por lo fácil.",
+      "tts": "[cheerful] Empecemos por lo fácil.",
+      "claves": [
+        "fácil."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c05",
+      "escena": "basicas",
+      "pausa": 0.2,
+      "texto": "Cada jugador recibe siete cartas",
+      "tts": "Cada jugador recibe siete cartas,",
+      "claves": [
+        "siete"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c06",
+      "escena": "basicas",
+      "pausa": 0.15,
+      "texto": "y, en tu turno, debes jugar una carta que coincida en color, número o símbolo.",
+      "tts": "y, en tu turno, debes jugar una carta que coincida en color, número... o símbolo.",
+      "claves": [
+        "color,",
+        "número",
+        "símbolo."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c07",
+      "escena": "basicas",
+      "pausa": 0.35,
+      "texto": "El primero en quedarse sin cartas gana la ronda.",
+      "tts": "El primero en quedarse sin cartas... gana la ronda.",
+      "claves": [
+        "gana"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c08",
+      "escena": "masdos",
+      "pausa": 0.6,
+      "texto": "Primera mentira que te enseñó tu familia.",
+      "tts": "[dramatic] Primera mentira que te enseñó tu familia.",
+      "claves": [
+        "mentira"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c09",
+      "escena": "masdos",
+      "pausa": 0.3,
+      "texto": "Si alguien te tira un más dos, no puedes defenderte con otro más dos.",
+      "tts": "Si alguien te tira un más dos... no puedes defenderte con otro más dos.",
+      "claves": [
+        "no",
+        "puedes"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c10",
+      "escena": "masdos",
+      "pausa": 0.25,
+      "texto": "Tienes que robar dos cartas y perder tu turno.",
+      "tts": "Tienes que robar dos cartas, y perder tu turno.",
+      "claves": [
+        "robar",
+        "dos",
+        "perder"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c11",
+      "escena": "masdos",
+      "pausa": 0.75,
+      "texto": "¿Tu primo te hizo robar dieciséis cartas en Navidad?",
+      "tts": "[curious] ¿Tu primo te hizo robar dieciséis cartas... en Navidad?",
+      "claves": [
+        "dieciséis",
+        "Navidad?"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c12",
+      "escena": "masdos",
+      "pausa": 0.55,
+      "texto": "Pues… felicidades. Te estafaron.",
+      "tts": "[sarcastic] Pues... felicidades. [laughs] Te estafaron.",
+      "claves": [
+        "felicidades.",
+        "estafaron."
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c13",
+      "escena": "mascuatro",
+      "pausa": 0.6,
+      "texto": "Y el más cuatro tampoco se puede acumular.",
+      "tts": "Y el más cuatro... tampoco se puede acumular.",
+      "claves": [
+        "tampoco",
+        "acumular."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c14",
+      "escena": "mascuatro",
+      "pausa": 0.3,
+      "texto": "Pero hay algo todavía peor…",
+      "tts": "[whispers] Pero hay algo todavía peor...",
+      "claves": [
+        "peor…"
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c15",
+      "escena": "mascuatro",
+      "pausa": 0.25,
+      "texto": "¡No puedes utilizarlo cuando tienes una carta del color que está en juego!",
+      "tts": "[excited] ¡No puedes utilizarlo cuando tienes una carta del color que está en juego!",
+      "claves": [
+        "No",
+        "color"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c16",
+      "escena": "mascuatro",
+      "pausa": 0.5,
+      "texto": "Si te toca robar y sospechas que hizo trampa, puedes desafiarlo.",
+      "tts": "Si te toca robar y sospechas que hizo trampa... puedes desafiarlo.",
+      "claves": [
+        "trampa,",
+        "desafiarlo."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c17",
+      "escena": "mascuatro",
+      "pausa": 0.35,
+      "texto": "Si tienes razón, él roba cuatro cartas.",
+      "tts": "Si tienes razón, él roba cuatro cartas.",
+      "claves": [
+        "él",
+        "cuatro"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c18",
+      "escena": "mascuatro",
+      "pausa": 0.3,
+      "texto": "Pero si te equivocaste… tú robas seis.",
+      "tts": "Pero si te equivocaste... [dramatic] tú robas seis.",
+      "claves": [
+        "tú",
+        "seis."
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c19",
+      "escena": "mascuatro",
+      "pausa": 0.45,
+      "texto": "¡Por metiche!",
+      "tts": "[laughs] ¡Por metiche!",
+      "claves": [
+        "metiche!"
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c20",
+      "escena": "robar",
+      "pausa": 0.7,
+      "texto": "¿Y eso de robar cartas hasta que salga una que puedas jugar?",
+      "tts": "[skeptical] ¿Y eso de robar cartas hasta que salga una que puedas jugar?",
+      "claves": [
+        "robar",
+        "hasta"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c21",
+      "escena": "robar",
+      "pausa": 0.3,
+      "texto": "No, no, no… Eso también se lo inventaron en tu casa.",
+      "tts": "[laughing] No, no, no... Eso también se lo inventaron en tu casa.",
+      "claves": [
+        "No,",
+        "inventaron"
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c22",
+      "escena": "robar",
+      "pausa": 0.45,
+      "texto": "Solamente robas una carta.",
+      "tts": "Solamente robas UNA carta.",
+      "claves": [
+        "una"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c23",
+      "escena": "robar",
+      "pausa": 0.2,
+      "texto": "Si puedes jugarla, tienes la opción de hacerlo. Si no, termina tu turno.",
+      "tts": "Si puedes jugarla, tienes la opción de hacerlo. Si no... termina tu turno.",
+      "claves": [
+        "opción",
+        "termina"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c24",
+      "escena": "especial",
+      "pausa": 0.6,
+      "texto": "Por cierto, sí puedes ganar utilizando una carta especial.",
+      "tts": "Por cierto, sí puedes ganar utilizando una carta especial.",
+      "claves": [
+        "sí",
+        "especial."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c25",
+      "escena": "especial",
+      "pausa": 0.2,
+      "texto": "No necesitas terminar con un número.",
+      "tts": "No necesitas terminar con un número.",
+      "claves": [
+        "número."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c26",
+      "escena": "especial",
+      "pausa": 0.35,
+      "texto": "Así que dile a tu tía que deje de inventar reglas.",
+      "tts": "[sarcastic] Así que dile a tu tía... que deje de inventar reglas.",
+      "claves": [
+        "tía",
+        "inventar"
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c27",
+      "escena": "gritar",
+      "pausa": 0.6,
+      "texto": "Cuando te quedes con una sola carta, tienes que decir UNO.",
+      "tts": "Cuando te quedes con una sola carta, tienes que decir... ¡UNO!",
+      "claves": [
+        "UNO."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c28",
+      "escena": "gritar",
+      "pausa": 0.3,
+      "texto": "Si alguien te descubre antes de que el siguiente jugador comience su turno, robas dos cartas.",
+      "tts": "Si alguien te descubre antes de que el siguiente jugador comience su turno... robas dos cartas.",
+      "claves": [
+        "descubre",
+        "dos"
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c29",
+      "escena": "gritar",
+      "pausa": 0.35,
+      "texto": "Así que deja de celebrar antes de tiempo.",
+      "tts": "[teasing] Así que deja de celebrar antes de tiempo.",
+      "claves": [
+        "celebrar"
+      ],
+      "ajustes": {
+        "stability": 0.0
+      }
+    },
+    {
+      "id": "c30",
+      "escena": "cierre",
+      "pausa": 0.6,
+      "texto": "Obviamente, puedes seguir jugando con las reglas de tu familia.",
+      "tts": "Obviamente, puedes seguir jugando con las reglas de tu familia.",
+      "claves": [
+        "familia."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c31",
+      "escena": "cierre",
+      "pausa": 0.25,
+      "texto": "Pero ahora ya sabes cuáles son las oficiales.",
+      "tts": "Pero ahora ya sabes cuáles son... las oficiales.",
+      "claves": [
+        "oficiales."
+      ],
+      "ajustes": {}
+    },
+    {
+      "id": "c32",
+      "escena": "cierre",
+      "pausa": 0.5,
+      "texto": "Confiesa… ¿cuántas de estas reglas llevabas toda tu vida jugando mal?",
+      "tts": "[curious] Confiesa... ¿cuántas de estas reglas llevabas toda tu vida jugando mal?",
+      "claves": [
+        "Confiesa…",
+        "cuántas",
+        "mal?"
+      ],
+      "ajustes": {}
+    }
+  ]
+}
