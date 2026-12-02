@@ -34,12 +34,120 @@ const drawCrown = (ctx: CanvasRenderingContext2D, cx: number, cy: number, s: num
   ctx.restore();
 };
 
+/** Contorno de cada talla (unidades de radio): cada color de ficha es una gema distinta. */
+const CUT: Record<'verde' | 'azul' | 'rojo' | 'blanco' | 'negro', Array<[number, number]>> = {
+  // esmeralda: talla esmeralda (rectángulo con esquinas cortadas)
+  verde: [[-0.48, -0.86], [0.48, -0.86], [0.72, -0.6], [0.72, 0.6], [0.48, 0.86], [-0.48, 0.86], [-0.72, 0.6], [-0.72, -0.6]],
+  // zafiro: oval
+  azul: Array.from({length: 14}, (_, i) => [Math.cos((i / 14) * Math.PI * 2) * 0.74, Math.sin((i / 14) * Math.PI * 2) * 0.94] as [number, number]),
+  // rubí: cojín
+  rojo: Array.from({length: 12}, (_, i) => {
+    const a = (i / 12) * Math.PI * 2 + Math.PI / 12;
+    const k = 0.9 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))) ** 0.55;
+    return [Math.cos(a) * k * 0.92, Math.sin(a) * k * 0.92] as [number, number];
+  }),
+  // diamante: brillante redondo
+  blanco: Array.from({length: 16}, (_, i) => [Math.cos((i / 16) * Math.PI * 2) * 0.9, Math.sin((i / 16) * Math.PI * 2) * 0.9] as [number, number]),
+  // ónix: hexágono alargado
+  negro: Array.from({length: 6}, (_, i) => [Math.cos((i / 6) * Math.PI * 2 + Math.PI / 2) * 0.78, Math.sin((i / 6) * Math.PI * 2 + Math.PI / 2) * 0.92] as [number, number]),
+};
+
+/** Gema tallada vista desde arriba: mesa central + facetas sombreadas según la luz (arriba-izquierda). */
+const jewel = (ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, g: keyof typeof CUT, base: string) => {
+  const out = CUT[g].map(([x, y]) => [cx + x * r, cy + y * r] as [number, number]);
+  const tab = CUT[g].map(([x, y]) => [cx + x * r * 0.5, cy + y * r * 0.5] as [number, number]);
+  const n = out.length;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = r * 0.3;
+  ctx.shadowOffsetY = r * 0.1;
+  ctx.beginPath();
+  out.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+  ctx.fillStyle = shade(base, -0.3);
+  ctx.fill();
+  ctx.restore();
+  const L = [-0.6, -0.8];
+  for (let i = 0; i < n; i++) {
+    const a = out[i], b = out[(i + 1) % n], c = tab[(i + 1) % n], d = tab[i];
+    const mx = (a[0] + b[0]) / 2 - cx, my = (a[1] + b[1]) / 2 - cy;
+    const len = Math.hypot(mx, my) || 1;
+    const lit = (mx / len) * L[0] + (my / len) * L[1];
+    // facetas exteriores divididas en dos triángulos (corona y estrella)
+    const m: [number, number] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    for (const [tri, k] of [[[a, m, d], 0], [[m, b, c], 0.12], [[m, c, d], -0.1]] as Array<[Array<[number, number]>, number]>) {
+      ctx.beginPath();
+      tri.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.closePath();
+      ctx.fillStyle = shade(base, Math.max(-0.6, Math.min(0.7, lit * 0.45 + k)));
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = r * 0.02;
+      ctx.stroke();
+    }
+  }
+  // mesa (cara superior) con degradado
+  const tg = ctx.createLinearGradient(cx - r * 0.5, cy - r * 0.5, cx + r * 0.5, cy + r * 0.5);
+  tg.addColorStop(0, shade(base, 0.45));
+  tg.addColorStop(0.55, base);
+  tg.addColorStop(1, shade(base, -0.25));
+  ctx.beginPath();
+  tab.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+  ctx.fillStyle = tg;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.lineWidth = r * 0.03;
+  ctx.stroke();
+  // contorno y destellos
+  ctx.beginPath();
+  out.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+  ctx.strokeStyle = shade(base, -0.55);
+  ctx.lineWidth = r * 0.04;
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.beginPath();
+  ctx.ellipse(cx - r * 0.22, cy - r * 0.3, r * 0.16, r * 0.07, -0.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  for (const [x, y, s2] of [[0.42, -0.55, 0.1], [-0.5, 0.35, 0.07]]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + x * r, cy + (y - s2) * r);
+    ctx.lineTo(cx + (x + s2 * 0.3) * r, cy + y * r);
+    ctx.lineTo(cx + x * r, cy + (y + s2) * r);
+    ctx.lineTo(cx + (x - s2 * 0.3) * r, cy + y * r);
+    ctx.closePath();
+    ctx.fill();
+  }
+};
+
+/** Color de la piedra (el diamante se ve azul hielo y el ónix gris humo para que contrasten). */
+const STONE: Record<keyof typeof CUT, string> = {verde: '#0fae6c', azul: '#1f5fe0', rojo: '#d81e3c', blanco: '#a9d2ff', negro: '#2e2a3a'};
+
 export const tokenMaterials = (c: Coin) => {
   const col = GEM_COLOR[c];
   if (c === 'oro') {
     return tokenMaterialsFor({fill: col.fill, ring: col.light, icon: col.light, edge: '#fff4cf'}, (ctx, w) => drawCrown(ctx, w / 2, w / 2 + 4, w * 0.17, '#fff4cf'));
   }
-  return tokenMaterialsFor({fill: col.fill, ring: c === 'blanco' ? '#c9ccd6' : col.light, icon: c === 'blanco' ? '#cfe3ff' : col.light, edge: c === 'blanco' ? '#9aa0ad' : '#ffffff'});
+  const g = c as keyof typeof CUT;
+  // medallón central claro (como en las fichas reales) con la gema tallada encima
+  return tokenMaterialsFor(
+    {fill: col.fill, ring: c === 'blanco' ? '#c9ccd6' : col.light, icon: g, edge: c === 'blanco' ? '#9aa0ad' : '#ffffff'},
+    (ctx, w) => {
+      const mg = ctx.createRadialGradient(w * 0.45, w * 0.42, w * 0.02, w / 2, w / 2, w * 0.335);
+      mg.addColorStop(0, c === 'negro' ? '#f2eee6' : '#fffaf0');
+      mg.addColorStop(1, c === 'blanco' ? '#b9c3d6' : '#e3dccd');
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.arc(w / 2, w / 2, w * 0.335, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = shade(col.fill, -0.35);
+      ctx.lineWidth = w * 0.012;
+      ctx.stroke();
+      jewel(ctx, w / 2, w / 2, w * 0.3, g, STONE[g]);
+    },
+  );
 };
 
 const shade = (hex: string, k: number) => {
